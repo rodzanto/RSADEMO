@@ -18,6 +18,10 @@ namespace SecureBank.Services
         public StoreAPICalls(IOptions<AppSettings> appSettings)
         {
             _outCalls = new OutCalls(appSettings.Value.StoreEndpoint.ApiUrl);
+            if (!string.IsNullOrEmpty(appSettings.Value.StoreEndpoint.ApiToken))
+            {
+                _outCalls.SetApiKeyHeaderValue(appSettings.Value.StoreEndpoint.ApiToken);
+            }
         }
 
         public async Task<List<StoreItem>> GetStoreItemsAsync()
