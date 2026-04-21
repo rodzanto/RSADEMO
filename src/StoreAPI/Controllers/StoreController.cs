@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using StoreAPI.Authorization;
 using StoreAPI.DAL;
 using StoreAPI.DAL.DBModels;
 using StoreAPI.Models;
@@ -14,6 +15,7 @@ namespace StoreAPI.Controllers
 {
     [Produces("application/json")]
     [Route("api/Store/[action]")]
+    [ApiKeyAuthorization]
     public class StoreController : Controller
     {
         private readonly StoreContext _storeContext;
