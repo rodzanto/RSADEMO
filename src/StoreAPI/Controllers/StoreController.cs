@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using StoreAPI.DAL;
 using StoreAPI.DAL.DBModels;
 using StoreAPI.Models;
+using StoreAPI.Authorization;
 using NLog;
 
 namespace StoreAPI.Controllers
@@ -32,6 +33,7 @@ namespace StoreAPI.Controllers
         }
 
         [HttpPost]
+        [ApiKeyAuthorization]
         public ActionResult CreateStoreItem([FromBody]StoreItemTable item)
         {
             _logger.Trace($"New store item added, id: {item.Id}");
@@ -42,6 +44,7 @@ namespace StoreAPI.Controllers
         }
 
         [HttpPost]
+        [ApiKeyAuthorization]
         public async Task<ActionResult> EditStoreItem([FromBody]StoreItemTable item)
         {
             _logger.Trace($"Checking if store item with id {item.Id} exists, so it can be edited.");
@@ -58,6 +61,7 @@ namespace StoreAPI.Controllers
         }
 
         [HttpPost]
+        [ApiKeyAuthorization]
         public async Task<IActionResult> ConfirmEditItem([FromBody]StoreItemTable item)
         {
             var storeItem = await _storeContext.StoreItems.FindAsync(item.Id);
@@ -73,6 +77,7 @@ namespace StoreAPI.Controllers
         }
 
         [HttpPost]
+        [ApiKeyAuthorization]
         public async Task<ActionResult> DeleteItem([FromBody]StoreItemTable item)
         {
             _logger.Trace($"Checking if store item with id {item.Id} exists, so it can be deleted.");
@@ -89,6 +94,7 @@ namespace StoreAPI.Controllers
         }
 
         [HttpPost]
+        [ApiKeyAuthorization]
         public async Task<IActionResult> ConfirmDeleteItem([FromBody]StoreItemTable item)
         {
             var storeItem = await _storeContext.StoreItems.FindAsync(item.Id);
@@ -151,6 +157,7 @@ namespace StoreAPI.Controllers
         }
 
         [HttpGet]
+        [ApiKeyAuthorization]
         public ActionResult AdminGetAllPurchases()
         {
             var purchaseItems = _storeContext.Purchases
