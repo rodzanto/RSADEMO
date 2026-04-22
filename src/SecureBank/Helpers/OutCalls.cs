@@ -35,6 +35,11 @@ namespace SecureBank.Helpers
             _client.DefaultRequestHeaders.Add("Token", value);
         }
 
+        public void SetApiKeyHeaderValue(string value)
+        {
+            _client.DefaultRequestHeaders.Add("X-Api-Key", value);
+        }
+
         public async Task<T> PostData<T>(string url, object obj)
         {
             try
